@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الذاكرة - Memory Match Battle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <!-- الحاوية الرئيسية الجديدة -->
+    <div id="main-container">
+        
+        <!-- عمود اللعبة (اللوحة) -->
+        <div id="game-column">
+            <div id="game-wrapper">
+                <header>
+                    <h1>معركة الذاكرة</h1>
+                    <button id="rules-btn">كيف تلعب؟</button>
+                </header>
+                <main id="game-board">
+                    <!-- سيتم إنشاء البطاقات هنا بواسطة الجافاسكريبت -->
+                </main>
+            </div>
+        </div>
+
+        <!-- عمود المعلومات والتحكمات (الجانب) -->
+        <div id="sidebar">
+            <section id="scoreboard">
+                <h2>النتيجة</h2>
+                <div id="player1-info" class="player-info active">
+                    <span class="player-name">اللاعب ١</span>
+                    <span class="player-score">٠</span>
+                </div>
+                <div id="player2-info" class="player-info">
+                    <span class="player-name">اللاعب ٢</span>
+                    <span class="player-score">٠</span>
+                </div>
+            </section>
+
+            <section id="controls">
+                <button id="new-game-btn">لعبة جديدة</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- نافذة القواعد (لم تتغير) -->
+    <div id="rules-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>كيف تلعب؟</h2>
+            <ol>
+                <li>اللعبة للاعبين اثنين، يلعبان بالتناوب.</li>
+                <li>في دورك، انقر على ورقتين لكشفهما.</li>
+                <li>إذا كانت الصورتان متطابقتين، تحصل على نقطة وتلعب مرة أخرى!</li>
+                <li>إذا لم تكونا متطابقتين، تُقلب الورقتان من جديد، ويأتي دور اللاعب الآخر.</li>
+                <li>حاول تذكر مواقع الصور لجمع أكبر عدد من الأزواج.</li>
+                <li>عند انتهاء جميع الورقات، يفوز اللاعب صاحب أكبر عدد من النقاط!</li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- نافذة نهاية اللعبة (لم تتغير) -->
+    <div id="game-over-modal" class="modal">
+        <div class="modal-content">
+            <h2>انتهت اللعبة!</h2>
+            <p id="winner-text"></p>
+            <button id="play-again-btn">العب مرة أخرى</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

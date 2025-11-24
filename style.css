@@ -1,0 +1,367 @@
+/* --- Global Styles & Variables (لم تتغير) --- */
+:root {
+    --primary-color: #f8b195;
+    --secondary-color: #f67280;
+    --tertiary-color: #c06c84;
+    --background-color: #f9f7f7;
+    --card-back-color: #6c5b7b;
+    --text-color: #355c7d;
+    --white: #ffffff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden; /* منع التمرير في الجسم */
+}
+
+/* --- Main Layout (التغيير الرئيسي) --- */
+#main-container {
+    display: flex; /* تفعيل الفليبوكس */
+    flex-direction: row; /* ترتيب العناصر أفقيًا */
+    gap: 30px; /* مسافة بين العمودين */
+    width: 100%;
+    max-width: 1200px; /* أقصى عرض للحاوية */
+    height: 90vh; /* ارتفاع ثابت ليشغل معظم الشاشة */
+    align-items: stretch; /* جعل العمودين بنفس الارتفاع */
+}
+
+#game-column {
+    flex: 3; /* عمود اللعبة يأخذ 3 أجزاء من المساحة */
+    display: flex;
+    flex-direction: column;
+}
+
+#sidebar {
+    flex: 1; /* عمود المعلومات يأخذ جزء واحد من المساحة */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* توزيع العناصر بالتساوي */
+    min-width: 250px; /* عرض أدنى للشريط الجانبي */
+}
+
+/* --- Game Wrapper (معدل) --- */
+#game-wrapper {
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    text-align: center;
+    height: 100%; /* ليملأ ارتفاع العمود */
+    display: flex;
+    flex-direction: column;
+}
+
+header h1 {
+    font-family: 'Baloo 2', cursive;
+    color: var(--tertiary-color);
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+#rules-btn {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: bold;
+    color: var(--white);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#rules-btn:hover {
+    background-color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+/* --- Game Board (معدل) --- */
+#game-board {
+    display: grid;
+    /* شبكة 4x4 مثالية للشاشات العريضة */
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    flex-grow: 1; /* ليشغل المساحة المتبقية */
+    perspective: 1000px;
+}
+
+.card {
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    /* استخدام نسب مئوية للارتفاع والعرض بناءً على الشبكة */
+    width: 100%;
+    height: 100%;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    transform: rotateY(180deg);
+    cursor: default;
+    opacity: 0.7;
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5em; /* حجم أيقونات أكبر قليلاً */
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s;
+}
+
+.card:hover .card-face {
+    box-shadow: var(--shadow-hover);
+}
+
+.card-front {
+    background-color: var(--card-back-color);
+    color: var(--white);
+    font-family: 'Baloo 2', cursive;
+    font-weight: bold;
+}
+
+.card-back {
+    background-color: var(--white);
+    transform: rotateY(180deg);
+    border: 3px solid var(--primary-color);
+}
+
+/* --- Sidebar (الشريط الجانبي الجديد) --- */
+#scoreboard {
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    text-align: center;
+}
+
+#scoreboard h2 {
+    font-family: 'Baloo 2', cursive;
+    color: var(--tertiary-color);
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.player-info {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.player-info:last-child {
+    margin-bottom: 0;
+}
+
+.player-info.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+.player-name {
+    display: block;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.player-score {
+    display: block;
+    font-size: 2.5em;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+}
+
+#controls {
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    text-align: center;
+}
+
+#new-game-btn, #play-again-btn {
+    background-color: var(--tertiary-color);
+    color: var(--white);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    width: 100%;
+}
+
+#new-game-btn:hover, #play-again-btn:hover {
+    background-color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+
+/* --- Modal (Rules & Game Over) (لم تتغير) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.4s;
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.4s;
+    text-align: right;
+}
+
+.close-btn {
+    color: #aaa;
+    float: left;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--text-color);
+}
+
+.modal-content h2 {
+    color: var(--tertiary-color);
+    margin-bottom: 20px;
+    font-family: 'Baloo 2', cursive;
+}
+
+.modal-content ol {
+    padding-right: 20px;
+    line-height: 1.8;
+    font-size: 1.1em;
+}
+
+.modal-content ol li {
+    margin-bottom: 10px;
+}
+
+#winner-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+/* --- Animations (لم تتغير) --- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* --- Responsive Design (معدل للشاشات الصغيرة) --- */
+@media (max-width: 968px) {
+    /* إعادة التخطيط إلى عمودي للشاشات المتوسطة والصغيرة */
+    #main-container {
+        flex-direction: column;
+        height: auto;
+        max-width: 600px;
+    }
+
+    #game-column, #sidebar {
+        width: 100%;
+    }
+
+    #sidebar {
+        flex-direction: row;
+        min-width: auto;
+        gap: 20px;
+    }
+
+    #scoreboard, #controls {
+        flex: 1;
+    }
+    
+    #game-board {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        margin-top: 20px;
+        aspect-ratio: 1 / 1; /* الحفاظ على شكل مربع */
+    }
+    
+    .card-face {
+        font-size: 2.5em;
+    }
+}
+
+@media (max-width: 600px) {
+    #main-container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    #sidebar {
+        flex-direction: column;
+    }
+
+    #game-board {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(6, 1fr); /* 18 بطاقة */
+        gap: 10px;
+    }
+    
+    .card-face {
+        font-size: 2em;
+    }
+    
+    .player-info.active {
+        transform: scale(1.02);
+    }
+}
